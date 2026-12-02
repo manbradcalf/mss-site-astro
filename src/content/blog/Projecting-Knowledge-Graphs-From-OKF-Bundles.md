@@ -213,7 +213,7 @@ TODO: the pages are the source and the graph is a build artifact that nobody edi
 
 TODO: generate the frontmatter profile from the ontology so the writers and the validator can't disagree.
 
-**3. Put the Source on the Fact**
+**3. A Fact Without a Source is a Rumor**
 
 TODO: per-fact evidence did more than any other change for how much I trust the graph.
 
