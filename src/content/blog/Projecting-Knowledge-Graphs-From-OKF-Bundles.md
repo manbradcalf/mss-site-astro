@@ -10,12 +10,12 @@ tags: ["Knowledge Graphs", "OKF", "RDF", "SHACL", "SPARQL", "Ontology", "Markdow
 
 ## At a Glance
 
-I keep my business knowledge in a wiki of plain markdown files that LLM agents write and maintain. That wiki is great for reading. It is not great for answering questions like "who can introduce me to this company?" or "when did I last meet with each client?"
+I keep my business knowledge in a wiki of plain markdown files that LLM agents write and maintain. The wiki is easy to read and bad at answering questions like "who can introduce me to this company?" or "when did I last meet with each client?"
 
 So I project a knowledge graph out of it. The frontmatter at the top of every page becomes triples, the triples get validated, and a set of saved queries answers the questions I care about. In this post:
 
 - **What an OKF bundle is**, and why frontmatter is the interesting part
-- **How projection works**: one page, one node; one frontmatter key, one edge
+- **How projection works**: each page becomes a node and each frontmatter key becomes an edge or a property
 - **How we keep the graph honest** with an ontology, SHACL shapes and golden queries
 - **Why every relationship fact carries its own evidence**
 - **What the graph still can't tell me** (spoiler: most of what's in the prose)
@@ -31,15 +31,15 @@ TODO: one-line result. Current numbers: 291 pages → 3,539 triples, 85 meetings
 - [The Ontology: Deciding What a Fact Is Allowed to Be](#the-ontology-deciding-what-a-fact-is-allowed-to-be)
 - [Keeping It Honest: Shapes and Golden Queries](#keeping-it-honest-shapes-and-golden-queries)
 - [Facts First: Evidence on Every Relationship](#facts-first-evidence-on-every-relationship)
-- [Two Agents, Two Lanes, One Gate](#two-agents-two-lanes-one-gate)
+- [The Agents and the Gate](#the-agents-and-the-gate)
 - [What the Graph Still Doesn't Know](#what-the-graph-still-doesnt-know)
 - [The Takeaways](#the-takeaways)
 
 ### The Problem: A Wiki Can't Answer Questions
 
-TODO: set the scene. The LLM-wiki pattern: agents ingest email, calendar and meeting notes and maintain a few hundred interlinked markdown pages. It compounds. It reads well.
+TODO: set the scene. The LLM-wiki pattern: agents ingest email, calendar and meeting notes and maintain a few hundred interlinked markdown pages. Every new source makes the wiki more useful, and the pages read well.
 
-But a wiki answers "tell me about X". It does not answer "show me every X where Y". The moment I asked a question that crossed more than a handful of pages, an agent had to reread the wiki from scratch.
+A wiki can answer "tell me about X". It can't answer "show me every X where Y". As soon as I asked a question that crossed more than a handful of pages, an agent had to reread the wiki from scratch.
 
 **The Mission**
 > Turn the wiki into a graph I can query, without making the graph a second copy of the truth that drifts away from the pages.
@@ -90,11 +90,11 @@ TODO: walk through it key by key. The points to land:
 - `type` and `id` make the page a node
 - A value that is a path to another page is an edge
 - A plain value (a date, a title) is a property
-- The body is for humans. The projector never reads it. (Hold that thought, it comes back to bite us.)
+- The body is for humans, and the projector never reads it (this causes a problem later)
 
 ### The Projection: Pages In, Triples Out
 
-TODO: describe the projector. It's one Python script, about N lines, built on rdflib. No LLM anywhere in it.
+TODO: describe the projector. It's one Python script, about N lines, built on rdflib, with no LLM in it.
 
 What it does for each page:
 
@@ -114,9 +114,9 @@ id:meeting-2026-03-04-acme-kickoff a mss:Meeting ;
     schema:attendee id:jane-doe .
 ```
 
-TODO: the design decision worth a paragraph. The graph is **never edited**. It is rebuilt from the pages every time. If the graph is wrong, a page is wrong, and you fix the page. One copy of the truth.
+TODO: a paragraph on the main design decision. Nobody edits the graph. The projector rebuilds it from the pages every time, so if the graph is wrong, a page is wrong, and you fix the page.
 
-TODO: mention the errors. A typo'd key, a link to a page that doesn't exist, a key on the wrong page type: each is a build error, not a silently missing edge.
+TODO: mention the errors. A typo'd key, a link to a page that doesn't exist, a key on the wrong page type: each one fails the build. Without the check, each would be an edge that silently never appears.
 
 #### Let's recap:
 
@@ -126,13 +126,13 @@ TODO: diagram. Sources → pages (frontmatter + prose) → projector → triples
 
 TODO: the ontology is small and mostly borrowed. FOAF for people, schema.org for organizations and events, W3C Org for memberships, PROV for activities, plus my own terms for the sales pipeline (introduction → meeting → opportunity → project).
 
-TODO: the trick I like: the frontmatter profile (which keys are legal on which page type) is **generated from the ontology**. Add a property to the ontology, regenerate, and the agents writing pages have a new key they're allowed to use. Nobody maintains two lists.
+TODO: the frontmatter profile (which keys are legal on which page type) is generated from the ontology. Add a property to the ontology, regenerate, and the agents writing pages have a new key they're allowed to use, so there is only one list to maintain.
 
 TODO: memberships as their own nodes (a person's role at a company, with a title) and why a plain `worksAt` edge wasn't enough.
 
 ### Keeping It Honest: Shapes and Golden Queries
 
-A graph that builds is not a graph that's right. Two more checks run on every change.
+The graph can build cleanly and still be wrong, so two more checks run on every change.
 
 **SHACL shapes** say what a well-formed node looks like:
 
@@ -143,7 +143,7 @@ mss:MeetingShape a sh:NodeShape ;
                   sh:message "A meeting lists who attended." ] .
 ```
 
-TODO: a war story. The shape requiring every meeting to name a company caught 20 pages in one backfill, and forced a real question: what's the "account" for coffee with an independent consultant?
+TODO: a war story. The shape requiring every meeting to name a company caught 20 pages in one backfill and made me answer a question I'd skipped: what's the "account" for coffee with an independent consultant?
 
 **Competency questions** are the questions the graph exists to answer. Each one is a saved SPARQL query with its expected answer checked into the repo:
 
@@ -154,15 +154,15 @@ WHERE { ?m a mss:Meeting ; mss:company ?org ; schema:startDate ?date . }
 GROUP BY ?org
 ```
 
-TODO: explain golden tests. Run every query, diff against the saved answer. A change that alters an answer has to say so on purpose.
+TODO: explain golden tests. Run every query and diff the result against the saved answer. A change that alters an answer has to update the saved answer in the same commit.
 
-TODO: the honest caveat. A passing golden test means "the answer didn't change", not "the answer is complete". A query that returns one row passes forever. I found one that returned zero.
+TODO: the caveat. A passing golden test only means the answer didn't change. A query that returns one row passes forever, and I found one that returned zero rows.
 
 ### Facts First: Evidence on Every Relationship
 
 TODO: the change of direction. Originally an agent wrote prose, and a second agent pulled facts out of the prose. So a "fact" in the graph was a summary of a summary.
 
-Now the order is reversed: **source → fact → prose.** And the important relationship facts aren't bare keys anymore. Each one is a small record:
+Now the order is reversed: source → fact → prose. Each important relationship fact is also a small record now, where it used to be a bare key:
 
 ```yaml
 assertions:
@@ -181,7 +181,7 @@ TODO: the verification pass. 150 legacy facts checked against primary sources by
 
 > **Note:** TODO: be upfront that this record pattern is homemade. OKF's own answer to per-claim attribution is footnotes in the body.
 
-### Two Agents, Two Lanes, One Gate
+### The Agents and the Gate
 
 TODO: the operating model, briefly.
 
@@ -189,41 +189,41 @@ TODO: the operating model, briefly.
 - **The Reporter** writes the prose from accepted facts. It may not write relationship facts.
 - **The gate** is plain code that runs after the Ontologist and before any commit: page bodies byte-identical, the build passes, shapes conform, golden answers match. Fail any one and the whole run is thrown away and retried.
 
-TODO: why the gate has no model in it. An agent can't talk its way past a diff.
+TODO: why the gate has no model in it. The gate compares files and runs the build, so an agent has nothing to persuade.
 
 ### What the Graph Still Doesn't Know
 
 TODO: the limitation section, in the spirit of "Problems and limitations" in the StatFoundry posts.
 
-Remember that the projector never reads the body? Most of what I know is in the body.
+The projector never reads the body, and most of what I know is in the body.
 
 - The graph knows a meeting happened and who was there. It doesn't know the price we agreed on in it.
 - It knows someone's current job. Their last three jobs are in a paragraph.
 - A table on one page listed 31 meetings that had no page of their own, so the graph had never heard of them.
 
-TODO: the plan. A periodic "enrich" pass that rereads prose for facts that fit a slot the ontology already has, checks each against its source, and writes it to frontmatter. And the schema question it raises: which kinds of fact deserve a slot at all?
+TODO: the plan. A periodic "enrich" pass that rereads prose for facts that fit a slot the ontology already has, checks each against its source, and writes it to frontmatter. That raises a schema question: which kinds of fact deserve a slot at all?
 
 ### The Takeaways
 
 **1. Keep One Copy of the Truth**
 
-TODO: the pages are the source, the graph is a build artifact. Never edit the artifact.
+TODO: the pages are the source and the graph is a build artifact that nobody edits.
 
 **2. Let the Ontology Drive the Format**
 
 TODO: generate the frontmatter profile from the ontology so the writers and the validator can't disagree.
 
-**3. A Fact Without a Source is a Rumor**
+**3. Put the Source on the Fact**
 
-TODO: per-fact evidence was the single biggest improvement in how much I trust the graph.
+TODO: per-fact evidence did more than any other change for how much I trust the graph.
 
-**4. Test the Questions, Not the Data**
+**4. Test the Questions the Graph Has to Answer**
 
 TODO: competency questions as the acceptance test, and their blind spot.
 
-**5. Gate Agents with Code, Not Prompts**
+**5. Enforce Agent Rules in Code**
 
-TODO: lanes are enforced by a diff, not by asking nicely.
+TODO: a diff enforces the lanes. The prompt only describes them.
 
 ---
 
