@@ -1,0 +1,9 @@
+{
+  "routes": [
+    { "route": "/ns/pgaair", "rewrite": "/ns/pgaair.ttl" },
+    { "route": "/data/pgaair10", "rewrite": "/data/pgaair10.ttl" }
+  ],
+  "mimeTypes": {
+    ".ttl": "text/turtle; charset=utf-8"
+  }
+}
