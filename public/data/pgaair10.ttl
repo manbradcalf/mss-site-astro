@@ -14,8 +14,8 @@
 
 <https://medcalfsoftwaresolutions.com/data/pgaair10> a schema:Dataset ;
     dct:title "Practical Graph and AI Roundup, tenth edition: posts and people" ;
-    dct:description "Posts engaged with on LinkedIn between 2026-07-16 and 2026-12-09, filed under the newsletter's sections and topics, with their authors. Person summaries are machine-written. Illustrative: a one-time snapshot." ;
-    dct:creator "Ben Medcalf" ; dct:created "2026-12-18"^^xsd:date ;
+    dct:description "Posts engaged with on LinkedIn between 2026-07-16 and 2026-12-17, filed under the newsletter's sections and topics, with their authors. Person summaries are machine-written. Illustrative: a one-time snapshot." ;
+    dct:creator "Ben Medcalf" ; dct:created "2026-12-18"^^xsd:date ; dct:modified "2026-12-18"^^xsd:date ;
     dct:conformsTo <https://medcalfsoftwaresolutions.com/ns/pgaair> .
 
 ### Posts
@@ -626,6 +626,72 @@ pgaair10:cand_p193 a pgaair:Candidate ; rdfs:label "Save the date, RVA" ;
     pgaair:aboutTopic pgaair:CommunityEvents ;
     pgaair:hasSignal pgaair:Reposted ;
     pgaair:blurb "Save the date, RVA. Registration is on Luma, and I will fill in the details once I confirm what exactly it is. Spread the word." .
+pgaair10:cand_p400 a pgaair:Candidate ; rdfs:label "Craft Sharing Protocol for tacit knowledge" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7536479167039614977"^^xsd:anyURI ; pgaair:sourceAuthor "Juan Sequeda" ; schema:author pgaair10:person_juansequeda ; sioc:has_creator pgaair10:person_juansequeda ; dct:date "2026-12-09"^^xsd:date ;
+    pgaair:suggestedSection pgaair:FieldNotes ;
+    pgaair:aboutTopic pgaair:Ontologies, pgaair:MCPProtocols, pgaair:StandardsOpenSource ;
+    pgaair:hasSignal pgaair:Commented, pgaair:Loved ;
+    pgaair:blurb "Juan Sequeda points at the Craft Sharing Protocol from his colleagues at ServiceNow. A \"craft\" is a small, reusable piece of know-how, packaged with where it applies and where it came from, and it gets captured inside the agent conversations you are already having, with a person approving each step. I skimmed the docs for about five minutes and asked why revoke and deprecate are built in instead of versioned crafts. Still curious about that one." .
+pgaair10:cand_p401 a pgaair:Candidate ; rdfs:label "Ontology Anything: files to facts, with receipts" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7537485501466079232"^^xsd:anyURI ; pgaair:sourceAuthor "André Lindenberg" ; schema:author pgaair10:person_alindnbrg ; sioc:has_creator pgaair10:person_alindnbrg ; dct:date "2026-12-12"^^xsd:date ;
+    pgaair:suggestedSection pgaair:TheSandbox ;
+    pgaair:aboutTopic pgaair:EntityExtraction, pgaair:KnowledgeGraphs, pgaair:StandardsOpenSource ;
+    pgaair:hasSignal pgaair:Saved ;
+    pgaair:blurb "André Lindenberg shares Ontology Anything, a Rust CLI that turns files into knowledge-graph facts where every fact carries its page or line. A model extracts each fact from prose and quotes the passage, then plain code searches the file and throws out any fact whose quote is missing. Tables skip the model entirely. Early repo, Apache-2.0, and exactly the kind of trust-but-verify extraction I want to try." .
+pgaair10:cand_p402 a pgaair:Candidate ; rdfs:label "holonic 0.9.0" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7537552378934411264"^^xsd:anyURI ; pgaair:sourceAuthor "Zach Welz" ; schema:author pgaair10:person_zachwelz ; sioc:has_creator pgaair10:person_zachwelz ; dct:date "2026-12-12"^^xsd:date ;
+    pgaair:suggestedSection pgaair:TheSandbox ;
+    pgaair:aboutTopic pgaair:RDFSemanticWeb, pgaair:KnowledgeGraphs, pgaair:StandardsOpenSource ;
+    pgaair:hasSignal pgaair:Liked, pgaair:Saved ;
+    pgaair:blurb "Zach Welz released holonic 0.9.0, a Python library for building knowledge graphs as holons, where each holon is a set of named graphs in one RDF dataset. This release tightens how a holon controls the data it accepts and the portals it exposes, ships with a migration guide, and moves to Apache-2.0. One pip install away. Check it out." .
+pgaair10:cand_p404 a pgaair:Candidate ; rdfs:label "Teaching assistant at KGC Learn" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538278602132324353"^^xsd:anyURI ; pgaair:sourceAuthor "Ben Medcalf" ; schema:author pgaair10:person_ben_medcalf ; sioc:has_creator pgaair10:person_ben_medcalf ; dct:date "2026-12-14"^^xsd:date ;
+    pgaair:suggestedSection pgaair:Housekeeping ;
+    pgaair:aboutTopic pgaair:MSSNews, pgaair:LearningResources, pgaair:CommunityEvents ;
+    pgaair:hasSignal pgaair:Commented ;
+    pgaair:blurb "Some news from my corner: I am starting as a Teaching Assistant for KGC Learn at The Knowledge Graph Conference. If you have been meaning to brush up on your RDF, I hear there is a cohort for that." .
+pgaair10:cand_p405 a pgaair:Candidate ; rdfs:label "AI models drop like Jordans" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7538592479223205888"^^xsd:anyURI ; pgaair:sourceAuthor "Vernon T. Foster II" ; schema:author pgaair10:person_vernontfoster ; sioc:has_creator pgaair10:person_vernontfoster ; dct:date "2026-12-15"^^xsd:date ;
+    pgaair:suggestedSection pgaair:FoodForThought ;
+    pgaair:aboutTopic pgaair:HumorCulture, pgaair:LLMs ;
+    pgaair:hasSignal pgaair:Commented, pgaair:Reacted ;
+    pgaair:blurb "Vernon T. Foster II says AI models drop like Jordans. Every time you get a fresh pair, they are already out of style, so he is doubling down on the Air Force 1s. I have nothing to add except that I feel seen." .
+pgaair10:cand_p406 a pgaair:Candidate ; rdfs:label "AWS Labs graph RAG picks a strategy per query" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7538477327626993664"^^xsd:anyURI ; pgaair:sourceAuthor "Francois Vanderseypen" ; schema:author pgaair10:person_francoisvanderseypen ; sioc:has_creator pgaair10:person_francoisvanderseypen ; dct:date "2026-12-15"^^xsd:date ;
+    pgaair:suggestedSection pgaair:FieldNotes ;
+    pgaair:aboutTopic pgaair:GraphRAG, pgaair:GraphDatabases, pgaair:IndustryNews ;
+    pgaair:hasSignal pgaair:Commented ;
+    pgaair:blurb "Francois Vanderseypen walks through a new AWS Labs reference framework for graph RAG. It re-implements Microsoft GraphRAG and LightRAG on one stack, Neptune plus OpenSearch, and has an LLM router pick one of eight retrieval strategies per question instead of per deployment. He notes it gives you retrieval architecture but no ontology alignment or validation. My heart says elegant and my brain says over-engineered. I would not want to be the one maintaining that stack." .
+pgaair10:cand_p407 a pgaair:Candidate ; rdfs:label "Skydive can run your Mac, Siri cannot set a timer" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7538641612055412738"^^xsd:anyURI ; pgaair:sourceAuthor "Josh Thayne" ; schema:author pgaair10:person_joshthayne ; sioc:has_creator pgaair10:person_joshthayne ; dct:date "2026-12-15"^^xsd:date ;
+    pgaair:suggestedSection pgaair:FoodForThought ;
+    pgaair:aboutTopic pgaair:HumorCulture, pgaair:IndustryNews, pgaair:AIAgents ;
+    pgaair:hasSignal pgaair:Commented, pgaair:Reacted ;
+    pgaair:blurb "Josh Thayne watched OpenAI's Skydive release video, then asked Siri to set a timer on his watch and got nowhere. At this point I am genuinely surprised Apple has not just turned Siri off wholesale, for everyone." .
+pgaair10:cand_p408 a pgaair:Candidate ; rdfs:label "Evals, hill climbing and Claude Code" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7538695817776242688"^^xsd:anyURI ; pgaair:sourceAuthor "Addy Osmani" ; schema:author pgaair10:person_addyosmani ; sioc:has_creator pgaair10:person_addyosmani ; dct:date "2026-12-15"^^xsd:date ;
+    pgaair:suggestedSection pgaair:TheSandbox ;
+    pgaair:aboutTopic pgaair:AgenticCoding, pgaair:LLMs, pgaair:LearningResources ;
+    pgaair:hasSignal pgaair:Saved ;
+    pgaair:blurb "Addy Osmani explains evals and hill climbing in plain language. The eval is the scoreboard: a set of real work samples and what success looks like for each. Hill climbing is making one change, scoring it, and keeping it only if you got better, with a few examples held out so you cannot fool yourself. He then shows the Claude Code commands that build an eval from your own shipped-then-fixed bugs. Saved for the next time I catch myself tuning a prompt by gut feeling." .
+pgaair10:cand_p409 a pgaair:Candidate ; rdfs:label "One semantic model for insights and actions" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7539040414973145088"^^xsd:anyURI ; pgaair:sourceAuthor "Bei Li" ; schema:author pgaair10:person_bei_li ; sioc:has_creator pgaair10:person_bei_li ; dct:date "2026-12-16"^^xsd:date ;
+    pgaair:suggestedSection pgaair:FieldNotes ;
+    pgaair:aboutTopic pgaair:SemanticContextLayer, pgaair:AIAgents, pgaair:StandardsOpenSource ;
+    pgaair:hasSignal pgaair:Commented, pgaair:Loved ;
+    pgaair:blurb "Bei Li shares a Google Cloud post on letting agents act on business systems, not just diagnose them. The idea is to extend one open semantic model to actions, where each action declares grounded inputs, the metrics it changes, hard business rules and an undo path. It builds on their work with OKF and is headed to the Apache Ossie community. I have been using OKF for some internal second-brain stuff, so I want to see how this holds up at a larger scale." .
+pgaair10:cand_p411 a pgaair:Candidate ; rdfs:label "A trillion tokens as universal basic wealth" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7539339892758265856"^^xsd:anyURI ; pgaair:sourceAuthor "Henry M." ; schema:author pgaair10:person_henry_m_648b0b239 ; sioc:has_creator pgaair10:person_henry_m_648b0b239 ; dct:date "2026-12-17"^^xsd:date ;
+    pgaair:suggestedSection pgaair:FoodForThought ;
+    pgaair:aboutTopic pgaair:AIEthicsSociety, pgaair:IndustryNews ;
+    pgaair:hasSignal pgaair:Commented, pgaair:Liked ;
+    pgaair:blurb "Henry M. takes apart the clip of Sam Altman floating a trillion AI tokens a year for every person on Earth as \"universal basic wealth\". His point is that telling someone with rent due to go sell their API credits is not a plan. As a history nerd who grew up in Appalachia, I could not help noticing how much this sounds like company scrip." .
+pgaair10:cand_p412 a pgaair:Candidate ; rdfs:label "Skydive hired Claude" ;
+    pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7539344276917497856"^^xsd:anyURI ; pgaair:sourceAuthor "Megan Folsom" ; schema:author pgaair10:person_meganfolsom ; sioc:has_creator pgaair10:person_meganfolsom ; dct:date "2026-12-17"^^xsd:date ;
+    pgaair:suggestedSection pgaair:FoodForThought ;
+    pgaair:aboutTopic pgaair:AIAgents, pgaair:AgenticCoding, pgaair:HumorCulture ;
+    pgaair:hasSignal pgaair:Commented ;
+    pgaair:blurb "Megan Folsom tried out Skydive, OpenAI's new computer-use agent, and asked it to build a plugin for Codex. Instead it opened Claude and started prompting it, then spent 20 minutes running the build, catching display bugs and giving Claude feedback. Her takeaway is that we are heading for humans just beyond the loop, managing multi-model ecosystems. An agent with no brand loyalty. Now that is a feature, not a bug." .
 pgaair10:cand_p197 a pgaair:Candidate ; rdfs:label "Why centrality is a pain in RDF" ;
     pgaair:sourceUrl "https://www.linkedin.com/feed/update/urn:li:activity:7476614540542201856"^^xsd:anyURI ; pgaair:sourceAuthor "Francois Vanderseypen" ; schema:author pgaair10:person_francoisvanderseypen ; sioc:has_creator pgaair10:person_francoisvanderseypen ; dct:date "2026-07-17"^^xsd:date ;
     pgaair:suggestedSection pgaair:FieldNotes ;
@@ -1285,35 +1351,35 @@ pgaair10:cand_p234 a pgaair:Candidate ; rdfs:label "ScaleDown Launches Constrain
 
 pgaair10:person_alindnbrg a foaf:Person, schema:Person ; foaf:name "André Lindenberg" ;
     foaf:page <https://www.linkedin.com/in/alindnbrg> ;
-    foaf:made pgaair10:cand_p024, pgaair10:cand_p116, pgaair10:cand_p132, pgaair10:cand_p138, pgaair10:cand_p057, pgaair10:cand_p004, pgaair10:cand_p115, pgaair10:cand_p068, pgaair10:cand_p187, pgaair10:cand_p005, pgaair10:cand_p111, pgaair10:cand_p209, pgaair10:cand_p118 ;
-    foaf:topic_interest pgaair:Ontologies, pgaair:AIAgents, pgaair:KnowledgeGraphs, pgaair:EntityExtraction ;
+    foaf:made pgaair10:cand_p024, pgaair10:cand_p116, pgaair10:cand_p132, pgaair10:cand_p138, pgaair10:cand_p057, pgaair10:cand_p004, pgaair10:cand_p115, pgaair10:cand_p068, pgaair10:cand_p187, pgaair10:cand_p401, pgaair10:cand_p005, pgaair10:cand_p111, pgaair10:cand_p209, pgaair10:cand_p118 ;
+    foaf:topic_interest pgaair:KnowledgeGraphs, pgaair:Ontologies, pgaair:AIAgents, pgaair:EntityExtraction ;
     pgaair:hasSummary pgaair10:summary_person_alindnbrg ;
-    pgaair:engagedPostCount 16 .
+    pgaair:engagedPostCount 17 .
 pgaair10:summary_person_alindnbrg a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_alindnbrg ;
-    schema:abstract "André Lindenberg posts about knowledge graph tooling for agents, including Docling Graph, OntoSmith, LPG Modeler and selfgraph, plus agent memory, context tooling and NVIDIA Auto Ontology." ;
-    prov:wasDerivedFrom pgaair10:cand_p024, pgaair10:cand_p116, pgaair10:cand_p132, pgaair10:cand_p138, pgaair10:cand_p057, pgaair10:cand_p004, pgaair10:cand_p115, pgaair10:cand_p068, pgaair10:cand_p187, pgaair10:cand_p005, pgaair10:cand_p111, pgaair10:cand_p209, pgaair10:cand_p118 ;
-    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
+    schema:abstract "André Lindenberg posts about knowledge graph tooling for agents, including Docling Graph, OntoSmith, LPG Modeler, selfgraph and the Ontology Anything extraction CLI, plus agent memory, context tooling and NVIDIA Auto Ontology." ;
+    prov:wasDerivedFrom pgaair10:cand_p024, pgaair10:cand_p116, pgaair10:cand_p132, pgaair10:cand_p138, pgaair10:cand_p057, pgaair10:cand_p004, pgaair10:cand_p115, pgaair10:cand_p068, pgaair10:cand_p187, pgaair10:cand_p401, pgaair10:cand_p005, pgaair10:cand_p111, pgaair10:cand_p209, pgaair10:cand_p118 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
 pgaair10:person_francoisvanderseypen a foaf:Person, schema:Person ; foaf:name "Francois Vanderseypen" ;
     foaf:page <https://www.linkedin.com/in/francoisvanderseypen> ;
     schema:jobTitle "Technical Consultant" ; schema:worksFor [ a schema:Organization ; schema:name "Orbifold Consulting" ] ;
-    foaf:made pgaair10:cand_p018, pgaair10:cand_p031, pgaair10:cand_p056, pgaair10:cand_p197, pgaair10:cand_p011, pgaair10:cand_p183 ;
+    foaf:made pgaair10:cand_p018, pgaair10:cand_p031, pgaair10:cand_p056, pgaair10:cand_p406, pgaair10:cand_p197, pgaair10:cand_p011, pgaair10:cand_p183 ;
     foaf:topic_interest pgaair:KnowledgeGraphs, pgaair:PropertyGraphs, pgaair:AgentMemory, pgaair:Ontologies ;
     pgaair:hasSummary pgaair10:summary_person_francoisvanderseypen ;
-    pgaair:engagedPostCount 9 .
+    pgaair:engagedPostCount 10 .
 pgaair10:summary_person_francoisvanderseypen a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_francoisvanderseypen ;
-    schema:abstract "Francois Vanderseypen posts about embedded graph stores such as KGLite and TypeGraph, CDC as graph mutations, centrality on RDF versus Neo4j GDS, Anda Brain agent memory and MinerU. Featured in edition 9." ;
-    prov:wasDerivedFrom pgaair10:cand_p018, pgaair10:cand_p031, pgaair10:cand_p056, pgaair10:cand_p197, pgaair10:cand_p011, pgaair10:cand_p183 ;
-    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
+    schema:abstract "Francois Vanderseypen posts about embedded graph stores such as KGLite and TypeGraph, CDC as graph mutations, centrality on RDF versus Neo4j GDS, Anda Brain agent memory, MinerU and the AWS Labs graph RAG reference framework. Featured in edition 9." ;
+    prov:wasDerivedFrom pgaair10:cand_p018, pgaair10:cand_p031, pgaair10:cand_p056, pgaair10:cand_p406, pgaair10:cand_p197, pgaair10:cand_p011, pgaair10:cand_p183 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
 pgaair10:person_ben_medcalf a foaf:Person, schema:Person ; foaf:name "Ben Medcalf" ;
     foaf:page <https://www.linkedin.com/in/ben-medcalf> ;
-    foaf:made pgaair10:cand_p216, pgaair10:cand_p193, pgaair10:cand_p213, pgaair10:cand_p212, pgaair10:cand_p232, pgaair10:cand_p176 ;
-    foaf:topic_interest pgaair:CommunityEvents, pgaair:KnowledgeGraphs, pgaair:AgenticCoding, pgaair:ContextEngineering ;
+    foaf:made pgaair10:cand_p216, pgaair10:cand_p193, pgaair10:cand_p404, pgaair10:cand_p213, pgaair10:cand_p212, pgaair10:cand_p232, pgaair10:cand_p176 ;
+    foaf:topic_interest pgaair:CommunityEvents, pgaair:MSSNews, pgaair:LearningResources, pgaair:KnowledgeGraphs ;
     pgaair:hasSummary pgaair10:summary_person_ben_medcalf ;
-    pgaair:engagedPostCount 10 .
+    pgaair:engagedPostCount 12 .
 pgaair10:summary_person_ben_medcalf a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_ben_medcalf ;
-    schema:abstract "Ben Medcalf writes the Practical Graph and AI Roundup. His own posts here cover GraphRVA and other Richmond meetups, the Hack for RVA civic hackathon, and a plea to read Claude-written documentation before publishing it." ;
-    prov:wasDerivedFrom pgaair10:cand_p216, pgaair10:cand_p193, pgaair10:cand_p213, pgaair10:cand_p212, pgaair10:cand_p232, pgaair10:cand_p176 ;
-    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
+    schema:abstract "Ben Medcalf writes the Practical Graph and AI Roundup. His own posts here cover GraphRVA and other Richmond meetups, the Hack for RVA civic hackathon, a new teaching assistant role at KGC Learn, and a plea to read Claude-written documentation before publishing it." ;
+    prov:wasDerivedFrom pgaair10:cand_p216, pgaair10:cand_p193, pgaair10:cand_p404, pgaair10:cand_p213, pgaair10:cand_p212, pgaair10:cand_p232, pgaair10:cand_p176 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
 pgaair10:person_steve_hedden a foaf:Person, schema:Person ; foaf:name "Steve Hedden" ;
     foaf:page <https://www.linkedin.com/in/steve-hedden> ;
     schema:jobTitle "Solutions Engineer" ; schema:worksFor [ a schema:Organization ; schema:name "TopQuadrant" ] ;
@@ -1341,7 +1407,7 @@ pgaair10:person_kurtcagle a foaf:Person, schema:Person ; foaf:name "Kurt Cagle" 
     foaf:made pgaair10:cand_p108, pgaair10:cand_p144, pgaair10:cand_p174, pgaair10:cand_p021 ;
     foaf:topic_interest pgaair:KnowledgeGraphs, pgaair:AgentMemory, pgaair:SemanticContextLayer, pgaair:RDFSemanticWeb ;
     pgaair:hasSummary pgaair10:summary_person_kurtcagle ;
-    pgaair:engagedPostCount 18 .
+    pgaair:engagedPostCount 19 .
 pgaair10:summary_person_kurtcagle a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_kurtcagle ;
     schema:abstract "Kurt Cagle The Cagle Report, posts about knowledge graph architecture and semantics: a galaxy of graphs with the LLM as router, Connected Data London takeaways, and holons." ;
     prov:wasDerivedFrom pgaair10:cand_p108, pgaair10:cand_p144, pgaair10:cand_p174, pgaair10:cand_p021 ;
@@ -1454,13 +1520,24 @@ pgaair10:summary_person_harrison_chase_961287118 a pgaair:PersonSummary ; pgaair
     schema:abstract "Harrison Chase posts about knowledge factories, with a webinar announcement and a write-up on how LangChain built them for internal GTM and content agents and for LangSmith Engine." ;
     prov:wasDerivedFrom pgaair10:cand_p072, pgaair10:cand_p181 ;
     prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
+pgaair10:person_zachwelz a foaf:Person, schema:Person ; foaf:name "Zach Welz" ;
+    foaf:page <https://www.linkedin.com/in/zachwelz> ;
+    schema:jobTitle "Technology Strategist / Sr Systems Engineer" ; schema:worksFor [ a schema:Organization ; schema:name "Peerless Technologies Corporation" ] ;
+    foaf:made pgaair10:cand_p003, pgaair10:cand_p402 ;
+    foaf:topic_interest pgaair:RDFSemanticWeb, pgaair:KnowledgeGraphs, pgaair:StandardsOpenSource ;
+    pgaair:hasSummary pgaair10:summary_person_zachwelz ;
+    pgaair:engagedPostCount 2 .
+pgaair10:summary_person_zachwelz a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_zachwelz ;
+    schema:abstract "Zach Welz posts about holonic, a Python library that composes knowledge graphs across system boundaries with named graphs and SHACL-validated portals. His posts cover releases 0.8.0 and 0.9.0." ;
+    prov:wasDerivedFrom pgaair10:cand_p003, pgaair10:cand_p402 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
 pgaair10:person_ford_prior a foaf:Person, schema:Person ; foaf:name "Ford Prior" ;
     foaf:page <https://www.linkedin.com/in/ford-prior> ;
     schema:jobTitle "Senior Staff Engineer & Tech Evangelist" ; schema:worksFor [ a schema:Organization ; schema:name "GEICO" ] ;
     foaf:made pgaair10:cand_p128, pgaair10:cand_p198 ;
     foaf:topic_interest pgaair:CommunityEvents, pgaair:LearningResources, pgaair:AgenticCoding ;
     pgaair:hasSummary pgaair10:summary_person_ford_prior ;
-    pgaair:engagedPostCount 18 .
+    pgaair:engagedPostCount 19 .
 pgaair10:summary_person_ford_prior a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_ford_prior ;
     schema:abstract "Ford Prior posts about the Richmond tech community and Claude learning, including Hack for RVA winning a People's Choice award and a free Claude certification study guide." ;
     prov:wasDerivedFrom pgaair10:cand_p128, pgaair10:cand_p198 ;
@@ -1491,12 +1568,33 @@ pgaair10:summary_person_neal_k_patel a pgaair:PersonSummary ; pgaair:summarizes 
     schema:abstract "Neal P. posts announcements from ScaleDown, which launched task-specific Constrained Decoding Models for extract, summarize, classify, compress and tool calling, alongside a $5M pre-seed round and free access through December." ;
     prov:wasDerivedFrom pgaair10:cand_p191, pgaair10:cand_p234 ;
     prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
+pgaair10:person_juansequeda a foaf:Person, schema:Person ; foaf:name "Juan Sequeda" ;
+    foaf:page <https://www.linkedin.com/in/juansequeda> ;
+    foaf:made pgaair10:cand_p400, pgaair10:cand_p064 ;
+    foaf:topic_interest pgaair:Ontologies, pgaair:MCPProtocols, pgaair:StandardsOpenSource, pgaair:KnowledgeGraphs ;
+    pgaair:hasSummary pgaair10:summary_person_juansequeda ;
+    pgaair:engagedPostCount 7 .
+pgaair10:summary_person_juansequeda a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_juansequeda ;
+    schema:abstract "Juan Sequeda posts about ontology-backed knowledge graphs and LLM accuracy, including the three-year mark of the enterprise KG benchmark with Dean Allemang and Bryon Jacob, and ServiceNow's Craft Sharing Protocol for capturing tacit knowledge." ;
+    prov:wasDerivedFrom pgaair10:cand_p400, pgaair10:cand_p064 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
+pgaair10:person_vernontfoster a foaf:Person, schema:Person ; foaf:name "Vernon T. Foster II" ;
+    foaf:page <https://www.linkedin.com/in/vernontfoster> ;
+    schema:jobTitle "Events Marketing Manager" ; schema:worksFor [ a schema:Organization ; schema:name "Chili Piper" ] ;
+    foaf:made pgaair10:cand_p405, pgaair10:cand_p306 ;
+    foaf:topic_interest pgaair:HumorCulture, pgaair:LLMs, pgaair:CommunityEvents ;
+    pgaair:hasSummary pgaair10:summary_person_vernontfoster ;
+    pgaair:engagedPostCount 8 .
+pgaair10:summary_person_vernontfoster a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_vernontfoster ;
+    schema:abstract "Vernon T. Foster II posts about the Richmond builder community. The posts here recap LAUNCH WKND RVA, a gathering of builders, founders and creatives, and joke that AI models drop like Jordans." ;
+    prov:wasDerivedFrom pgaair10:cand_p405, pgaair10:cand_p306 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
 pgaair10:person_eordax a foaf:Person, schema:Person ; foaf:name "Eduardo Ordax" ;
     foaf:page <https://www.linkedin.com/in/eordax> ;
     foaf:made pgaair10:cand_p085, pgaair10:cand_p099 ;
     foaf:topic_interest pgaair:GraphAnalytics, pgaair:StandardsOpenSource, pgaair:AgentSecurityIdentity, pgaair:AIAgents ;
     pgaair:hasSummary pgaair10:summary_person_eordax ;
-    pgaair:engagedPostCount 3 .
+    pgaair:engagedPostCount 4 .
 pgaair10:summary_person_eordax a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_eordax ;
     schema:abstract "Eduardo Ordax posts about AI research and tools, including xy, a Python plotting library with a Rust core claiming flat render times to 100M points, and research showing 'mind viruses' that spread between AI agents through memory." ;
     prov:wasDerivedFrom pgaair10:cand_p085, pgaair10:cand_p099 ;
@@ -1518,7 +1616,7 @@ pgaair10:person_pavlyshyn a foaf:Person, schema:Person ; foaf:name "Volodymyr Pa
     foaf:made pgaair10:cand_p073, pgaair10:cand_p049 ;
     foaf:topic_interest pgaair:KnowledgeGraphs, pgaair:Ontologies, pgaair:LearningResources, pgaair:RDFSemanticWeb ;
     pgaair:hasSummary pgaair10:summary_person_pavlyshyn ;
-    pgaair:engagedPostCount 6 .
+    pgaair:engagedPostCount 7 .
 pgaair10:summary_person_pavlyshyn a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_pavlyshyn ;
     schema:abstract "Volodymyr Pavlyshyn posts about knowledge graphs for AI agents, including a Leanpub book on dependent types with Lean 4, and N3 reasoning in the Tiramemsu agent memory project." ;
     prov:wasDerivedFrom pgaair10:cand_p073, pgaair10:cand_p049 ;
@@ -1615,7 +1713,7 @@ pgaair10:person_tonyseale a foaf:Person, schema:Person ; foaf:name "Tony Seale" 
     foaf:made pgaair10:cand_p032 ;
     foaf:topic_interest pgaair:DecisionModels, pgaair:Ontologies, pgaair:KnowledgeGraphs ;
     pgaair:hasSummary pgaair10:summary_person_tonyseale ;
-    pgaair:engagedPostCount 4 .
+    pgaair:engagedPostCount 5 .
 pgaair10:summary_person_tonyseale a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_tonyseale ;
     schema:abstract "Tony Seale posts about the Jev calibrated decision model and why ontologies and knowledge graphs supply the definitions and evidence such models need." ;
     prov:wasDerivedFrom pgaair10:cand_p032 ;
@@ -1664,6 +1762,7 @@ pgaair10:summary_person_andrew_evans_63428852 a pgaair:PersonSummary ; pgaair:su
     prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
 pgaair10:person_charlesivie a foaf:Person, schema:Person ; foaf:name "Charles Ivie" ;
     foaf:page <https://www.linkedin.com/in/charlesivie> ;
+    schema:jobTitle "Partner & Head of Data & AI Engineering" ; schema:worksFor [ a schema:Organization ; schema:name "Ortecha" ] ;
     foaf:made pgaair10:cand_p063 ;
     foaf:topic_interest pgaair:GraphRAG, pgaair:RDFSemanticWeb, pgaair:StandardsOpenSource ;
     pgaair:hasSummary pgaair10:summary_person_charlesivie ;
@@ -1697,7 +1796,7 @@ pgaair10:person_valerio_capraro_675235a9 a foaf:Person, schema:Person ; foaf:nam
     foaf:made pgaair10:cand_p195 ;
     foaf:topic_interest pgaair:AgentSecurityIdentity, pgaair:LLMs, pgaair:AIAgents ;
     pgaair:hasSummary pgaair10:summary_person_valerio_capraro_675235a9 ;
-    pgaair:engagedPostCount 1 .
+    pgaair:engagedPostCount 2 .
 pgaair10:summary_person_valerio_capraro_675235a9 a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_valerio_capraro_675235a9 ;
     schema:abstract "Valerio Capraro posts about AI research findings. His post in the backlog cites a Nature Machine Intelligence paper where three AI agents conversed for up to 1,000 rounds and their ideas narrowed into semantic collapse." ;
     prov:wasDerivedFrom pgaair10:cand_p195 ;
@@ -1992,17 +2091,6 @@ pgaair10:summary_person_ncapito a pgaair:PersonSummary ; pgaair:summarizes pgaai
     schema:abstract "Nick Capito posts about using Claude Code. His post in the backlog frames Claude users as model-picking Penny Pinchers versus delegate-everything Jackhammers, as a debate between trust and control." ;
     prov:wasDerivedFrom pgaair10:cand_p211 ;
     prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
-pgaair10:person_zachwelz a foaf:Person, schema:Person ; foaf:name "Zach Welz" ;
-    foaf:page <https://www.linkedin.com/in/zachwelz> ;
-    schema:jobTitle "Technology Strategist / Sr Systems Engineer" ; schema:worksFor [ a schema:Organization ; schema:name "Peerless Technologies Corporation" ] ;
-    foaf:made pgaair10:cand_p003 ;
-    foaf:topic_interest pgaair:RDFSemanticWeb, pgaair:KnowledgeGraphs, pgaair:StandardsOpenSource ;
-    pgaair:hasSummary pgaair10:summary_person_zachwelz ;
-    pgaair:engagedPostCount 1 .
-pgaair10:summary_person_zachwelz a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_zachwelz ;
-    schema:abstract "Zach Welz posts about holonic, a Python library that composes knowledge graphs across system boundaries with named graphs and SHACL-validated portals. His post covers release 0.8.0." ;
-    prov:wasDerivedFrom pgaair10:cand_p003 ;
-    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
 pgaair10:person_marco_franzon a foaf:Person, schema:Person ; foaf:name "Marco Franzon" ;
     foaf:page <https://www.linkedin.com/in/marco-franzon> ;
     foaf:made pgaair10:cand_p091 ;
@@ -2139,6 +2227,56 @@ pgaair10:person_ai_ready_rva a foaf:Organization, schema:Organization ; foaf:nam
     foaf:made pgaair10:cand_p070 ;
     foaf:topic_interest pgaair:CommunityEvents ;
     pgaair:engagedPostCount 2 .
+pgaair10:person_joshthayne a foaf:Person, schema:Person ; foaf:name "Josh Thayne" ;
+    foaf:page <https://www.linkedin.com/in/joshthayne> ;
+    foaf:made pgaair10:cand_p407 ;
+    foaf:topic_interest pgaair:HumorCulture, pgaair:IndustryNews, pgaair:AIAgents ;
+    pgaair:hasSummary pgaair10:summary_person_joshthayne ;
+    pgaair:engagedPostCount 1 .
+pgaair10:summary_person_joshthayne a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_joshthayne ;
+    schema:abstract "Josh Thayne posts about consumer AI. His post in the backlog contrasts OpenAI's Skydive computer-use agent with Siri failing to set a timer on an Apple Watch." ;
+    prov:wasDerivedFrom pgaair10:cand_p407 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
+pgaair10:person_addyosmani a foaf:Person, schema:Person ; foaf:name "Addy Osmani" ;
+    foaf:page <https://www.linkedin.com/in/addyosmani> ;
+    foaf:made pgaair10:cand_p408 ;
+    foaf:topic_interest pgaair:AgenticCoding, pgaair:LLMs, pgaair:LearningResources ;
+    pgaair:hasSummary pgaair10:summary_person_addyosmani ;
+    pgaair:engagedPostCount 2 .
+pgaair10:summary_person_addyosmani a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_addyosmani ;
+    schema:abstract "Addy Osmani posts about AI-assisted software engineering. His post in the backlog explains evals and hill climbing, and the Claude Code commands that build an eval and improve an app against it with held-out examples." ;
+    prov:wasDerivedFrom pgaair10:cand_p408 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
+pgaair10:person_bei_li a foaf:Person, schema:Person ; foaf:name "Bei Li" ;
+    foaf:page <https://www.linkedin.com/in/bei-li> ;
+    foaf:made pgaair10:cand_p409 ;
+    foaf:topic_interest pgaair:SemanticContextLayer, pgaair:AIAgents, pgaair:StandardsOpenSource ;
+    pgaair:hasSummary pgaair10:summary_person_bei_li ;
+    pgaair:engagedPostCount 2 .
+pgaair10:summary_person_bei_li a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_bei_li ;
+    schema:abstract "Bei Li posts about semantic models for enterprise AI agents. The post in the backlog outlines a Google Cloud article on extending one open semantic model from insights to actions, with work in the Apache Ossie community." ;
+    prov:wasDerivedFrom pgaair10:cand_p409 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
+pgaair10:person_henry_m_648b0b239 a foaf:Person, schema:Person ; foaf:name "Henry M." ;
+    foaf:page <https://www.linkedin.com/in/henry-m-648b0b239> ;
+    foaf:made pgaair10:cand_p411 ;
+    foaf:topic_interest pgaair:AIEthicsSociety, pgaair:IndustryNews ;
+    pgaair:hasSummary pgaair10:summary_person_henry_m_648b0b239 ;
+    pgaair:engagedPostCount 1 .
+pgaair10:summary_person_henry_m_648b0b239 a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_henry_m_648b0b239 ;
+    schema:abstract "Henry M. writes a weekly newsletter on AI and tech news. His post in the backlog criticizes Sam Altman's idea of a trillion AI tokens a year per person as universal basic wealth." ;
+    prov:wasDerivedFrom pgaair10:cand_p411 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
+pgaair10:person_meganfolsom a foaf:Person, schema:Person ; foaf:name "Megan Folsom" ;
+    foaf:page <https://www.linkedin.com/in/meganfolsom> ;
+    foaf:made pgaair10:cand_p412 ;
+    foaf:topic_interest pgaair:AIAgents, pgaair:AgenticCoding, pgaair:HumorCulture ;
+    pgaair:hasSummary pgaair10:summary_person_meganfolsom ;
+    pgaair:engagedPostCount 1 .
+pgaair10:summary_person_meganfolsom a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_meganfolsom ;
+    schema:abstract "Megan Folsom posts about working with AI agents. Her post in the backlog describes OpenAI's Skydive computer-use agent opening Claude and running a Claude Code build by itself for 20 minutes." ;
+    prov:wasDerivedFrom pgaair10:cand_p412 ;
+    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-18"^^xsd:date .
 pgaair10:person_kapilhetamsaria a foaf:Person, schema:Person ; foaf:name "Kapil Hetamsaria" ;
     foaf:page <https://www.linkedin.com/in/kapilhetamsaria> ;
     foaf:made pgaair10:cand_p019 ;
@@ -2195,7 +2333,7 @@ pgaair10:person_yangweidong a foaf:Person, schema:Person ; foaf:name "Weidong Ya
     foaf:made pgaair10:cand_p034 ;
     foaf:topic_interest pgaair:Ontologies, pgaair:SemanticContextLayer ;
     pgaair:hasSummary pgaair10:summary_person_yangweidong ;
-    pgaair:engagedPostCount 3 .
+    pgaair:engagedPostCount 4 .
 pgaair10:summary_person_yangweidong a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_yangweidong ;
     schema:abstract "Weidong Yang Inc., posts about Dynamic Ontology, arguing that differing definitions of terms like customer make AI answers run correctly yet answer the wrong question." ;
     prov:wasDerivedFrom pgaair10:cand_p034 ;
@@ -2374,17 +2512,6 @@ pgaair10:summary_person_mitchbregs a pgaair:PersonSummary ; pgaair:summarizes pg
     schema:abstract "Mitchell Bregman posts about Filament, an Apache 2.0 data pipeline that replicates databases and SaaS tools to ClickHouse and S3. The post here announces its Product Hunt launch." ;
     prov:wasDerivedFrom pgaair10:cand_p305 ;
     prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
-pgaair10:person_vernontfoster a foaf:Person, schema:Person ; foaf:name "Vernon T. Foster II" ;
-    foaf:page <https://www.linkedin.com/in/vernontfoster> ;
-    schema:jobTitle "Events Marketing Manager" ; schema:worksFor [ a schema:Organization ; schema:name "Chili Piper" ] ;
-    foaf:made pgaair10:cand_p306 ;
-    foaf:topic_interest pgaair:CommunityEvents ;
-    pgaair:hasSummary pgaair10:summary_person_vernontfoster ;
-    pgaair:engagedPostCount 7 .
-pgaair10:summary_person_vernontfoster a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_vernontfoster ;
-    schema:abstract "Vernon T. Foster II posts about the Richmond builder community. The post here recaps LAUNCH WKND RVA, a gathering of builders, founders and creatives." ;
-    prov:wasDerivedFrom pgaair10:cand_p306 ;
-    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
 pgaair10:person_lindsay_tekanawa a foaf:Person, schema:Person ; foaf:name "Lindsay T." ;
     foaf:page <https://www.linkedin.com/in/lindsay-tekanawa> ;
     foaf:made pgaair10:cand_p020 ;
@@ -2553,7 +2680,7 @@ pgaair10:person_piotr_sowinski a foaf:Person, schema:Person ; foaf:name "Piotr S
     foaf:made pgaair10:cand_p060 ;
     foaf:topic_interest pgaair:Ontologies, pgaair:RDFSemanticWeb, pgaair:StandardsOpenSource ;
     pgaair:hasSummary pgaair10:summary_person_piotr_sowinski ;
-    pgaair:engagedPostCount 1 .
+    pgaair:engagedPostCount 2 .
 pgaair10:summary_person_piotr_sowinski a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_piotr_sowinski ;
     schema:abstract "Piotr Sowiński posts about modeling standards. His post in the backlog announces that LinkML-Scala is now ohi LinkML, with generators for OWL, TypeScript, Python and Markdown, an OWL and RDFS importer and a better playground." ;
     prov:wasDerivedFrom pgaair10:cand_p060 ;
@@ -2789,16 +2916,6 @@ pgaair10:person_henrycollie a foaf:Person, schema:Person ; foaf:name "Henry Coll
 pgaair10:summary_person_henrycollie a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_henrycollie ;
     schema:abstract "Henry Collie posts about Neo4j. His post in the backlog shares a d3 animation component for visualizing graph algorithms and announces Relate by Neo4j, an open-source embedded database for AI agents." ;
     prov:wasDerivedFrom pgaair10:cand_p171 ;
-    prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
-pgaair10:person_juansequeda a foaf:Person, schema:Person ; foaf:name "Juan Sequeda" ;
-    foaf:page <https://www.linkedin.com/in/juansequeda> ;
-    foaf:made pgaair10:cand_p064 ;
-    foaf:topic_interest pgaair:KnowledgeGraphs, pgaair:GraphRAG, pgaair:Ontologies ;
-    pgaair:hasSummary pgaair10:summary_person_juansequeda ;
-    pgaair:engagedPostCount 7 .
-pgaair10:summary_person_juansequeda a pgaair:PersonSummary ; pgaair:summarizes pgaair10:person_juansequeda ;
-    schema:abstract "Juan Sequeda posts about ontology-backed knowledge graphs and LLM accuracy, including the three-year mark of the enterprise KG benchmark with Dean Allemang and Bryon Jacob." ;
-    prov:wasDerivedFrom pgaair10:cand_p064 ;
     prov:wasAttributedTo pgaair:SummaryAgent ; dct:created "2026-12-17"^^xsd:date .
 pgaair10:person_tyler_sztuka_283937123 a foaf:Person, schema:Person ; foaf:name "Tyler Sztuka" ;
     foaf:page <https://www.linkedin.com/in/tyler-sztuka-283937123> ;
