@@ -22,8 +22,9 @@
 #   PROV-O      where a generated summary came from (prov:wasDerivedFrom, prov:wasAttributedTo)
 # pgaair: terms are only minted where nothing above fits (sections, engagement signals, candidates).
 
-# Practical Graph and AI Roundup (PGAAIR): a small ontology of the newsletter's
-# sections and topics, extracted from editions 1-10 (10 is an unpublished draft).
+# Practical Graph and AI Roundup (PGAAIR): a small vocabulary of the newsletter's
+# sections, topics and engagement signals. It is edition-free: data about a particular
+# edition lives in its own file (for example https://medcalfsoftwaresolutions.com/data/pgaair10).
 # Topics are SKOS concepts so they can be merged or split without breaking anything.
 
 <https://medcalfsoftwaresolutions.com/ns/pgaair> a owl:Ontology ;
@@ -34,33 +35,30 @@
     dct:modified "2026-12-18"^^xsd:date ;
     vann:preferredNamespacePrefix "pgaair" ;
     vann:preferredNamespaceUri "https://medcalfsoftwaresolutions.com/ns/pgaair#" ;
-    owl:versionInfo "0.3" ;
+    owl:versionInfo "0.4" ;
     rdfs:seeAlso <https://medcalfsoftwaresolutions.com/data/pgaair10> .
 
 ### Classes
 pgaair:Newsletter a owl:Class ; rdfs:subClassOf schema:Periodical ; rdfs:label "Newsletter" .
 pgaair:Edition    a owl:Class ; rdfs:subClassOf schema:PublicationIssue ; rdfs:label "Edition" ; rdfs:comment "One issue of the newsletter." .
-pgaair:Section    a owl:Class ; rdfs:label "Section" ; rdfs:comment "A named part of an edition that items are filed under." .
-pgaair:CoreSection   a owl:Class ; rdfs:subClassOf pgaair:Section ; rdfs:label "Core section" ; rdfs:comment "Recurring section, in use since the 4th edition." .
-pgaair:FrameSection  a owl:Class ; rdfs:subClassOf pgaair:Section ; rdfs:label "Frame section" ; rdfs:comment "Intro and sign-off; holds no curated items." .
-pgaair:OneOffSection a owl:Class ; rdfs:subClassOf pgaair:Section ; rdfs:label "One-off section" ; rdfs:comment "Appeared once in an early edition." .
+pgaair:Section    a owl:Class ; rdfs:label "Section" ; rdfs:comment "A recurring named part of an edition that items are filed under." .
 pgaair:Topic      a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Topic" .
-pgaair:Item       a owl:Class ; rdfs:subClassOf schema:CreativeWork ; rdfs:label "Item" ; rdfs:comment "One thing written about in an edition." .
-pgaair:Candidate  a owl:Class ; rdfs:subClassOf pgaair:Item, schema:SocialMediaPosting, sioc:Post ; rdfs:label "Candidate item" ; rdfs:comment "A post or link engaged with since the last published edition, not yet written up." .
+pgaair:Item       a owl:Class ; rdfs:subClassOf schema:CreativeWork ; rdfs:label "Item" ; rdfs:comment "A post or link that the newsletter covers or might cover." .
+pgaair:Candidate  a owl:Class ; rdfs:subClassOf pgaair:Item, schema:SocialMediaPosting, sioc:Post ; rdfs:label "Candidate item" ; rdfs:comment "An item engaged with since the last published edition and not yet written up." .
 pgaair:EngagementSignal a owl:Class ; rdfs:label "Engagement signal" .
 
 # People are plain foaf:Person (organisations foaf:Organization); no pgaair:Person class is minted.
 pgaair:PersonSummary a owl:Class ; rdfs:subClassOf foaf:Document, schema:CreativeWork, prov:Entity ;
     rdfs:label "Person summary" ;
     rdfs:comment "A short generated description of a person in the context of the newsletter: who they are and what they post about. Text goes in schema:abstract; the person is linked with pgaair:summarizes; the posts it was written from with prov:wasDerivedFrom." .
-pgaair:SummaryAgent a prov:SoftwareAgent ; rdfs:label "Summary writer (Claude Sonnet)" ;
+pgaair:SummaryAgent a prov:SoftwareAgent ; rdfs:label "Summary writer (Claude)" ;
     rdfs:comment "Summaries are machine-written from post text and LinkedIn export facts, and are unreviewed." .
 
 ### Properties
-pgaair:hasSection   a owl:ObjectProperty ; rdfs:domain pgaair:Edition ; rdfs:range pgaair:Section ; rdfs:label "has section" .
 pgaair:inEdition    a owl:ObjectProperty ; rdfs:subPropertyOf schema:isPartOf ; rdfs:domain pgaair:Item ; rdfs:range pgaair:Edition ; rdfs:label "in edition" .
 pgaair:inSection    a owl:ObjectProperty ; rdfs:domain pgaair:Item ; rdfs:range pgaair:Section ; rdfs:label "in section" .
-pgaair:suggestedSection a owl:ObjectProperty ; rdfs:subPropertyOf pgaair:inSection ; rdfs:domain pgaair:Candidate ; rdfs:label "suggested section" .
+pgaair:suggestedSection a owl:ObjectProperty ; rdfs:domain pgaair:Candidate ; rdfs:range pgaair:Section ; rdfs:label "suggested section" ;
+    rdfs:comment "The section a candidate would probably go in. A suggestion only: it does not imply pgaair:inSection." .
 pgaair:aboutTopic   a owl:ObjectProperty ; rdfs:subPropertyOf dct:subject ; rdfs:domain pgaair:Item ; rdfs:range pgaair:Topic ; rdfs:label "about topic" .
 pgaair:hasSignal    a owl:ObjectProperty ; rdfs:domain pgaair:Candidate ; rdfs:range pgaair:EngagementSignal ; rdfs:label "has signal" .
 pgaair:sourceUrl    a owl:DatatypeProperty ; rdfs:subPropertyOf schema:url ; rdfs:domain pgaair:Item ; rdfs:range xsd:anyURI ; rdfs:label "source URL" .
@@ -71,16 +69,11 @@ pgaair:summarizes   a owl:ObjectProperty ; rdfs:subPropertyOf foaf:primaryTopic,
 pgaair:hasSummary   a owl:ObjectProperty ; rdfs:subPropertyOf foaf:isPrimaryTopicOf ;
     rdfs:domain foaf:Person ; rdfs:range pgaair:PersonSummary ; rdfs:label "has summary" .
 pgaair:engagedPostCount a owl:DatatypeProperty ; rdfs:domain foaf:Agent ; rdfs:range xsd:integer ; rdfs:label "posts engaged with" ;
-    rdfs:comment "How many of this author's posts Ben reacted to, saved, commented on or reposted since the 9th edition." .
+    rdfs:comment "How many of this author's posts the newsletter's author reacted to, saved, commented on or reposted in the period the dataset covers." .
 # Used as-is from other vocabularies:
 #   schema:author   post -> person          foaf:made      person -> post (inverse)
 #   sioc:has_creator post -> person         foaf:page      person -> LinkedIn profile
-#   foaf:knows      Ben -> a LinkedIn connection            schema:follows Ben -> someone he follows
-#   schema:mentions edition -> person featured in it
 pgaair:blurb        a owl:DatatypeProperty ; rdfs:domain pgaair:Candidate ; rdfs:label "draft blurb" .
-pgaair:editionNumber a owl:DatatypeProperty ; rdfs:domain pgaair:Edition ; rdfs:label "edition number" .
-pgaair:itemCount    a owl:DatatypeProperty ; rdfs:label "items so far" ; rdfs:comment "Number of items in editions 1-10 tagged with this topic." .
-pgaair:firstSeen    a owl:DatatypeProperty ; rdfs:label "first seen in edition" .
 
 ### Engagement signals (from the LinkedIn export)
 pgaair:Shared a pgaair:EngagementSignal ; rdfs:label "Shared" ; rdfs:comment "Reshared with Ben's own commentary." .
@@ -96,42 +89,16 @@ pgaair:PGAAIR a pgaair:Newsletter ; rdfs:label "Practical Graph and AI Roundup" 
     rdfs:comment "LinkedIn newsletter on practical applications of graph and AI technology." .
 
 ### Sections
-pgaair:Housekeeping a pgaair:CoreSection ; rdfs:label "Housekeeping" ; skos:altLabel "Housekeeping!" ;
-    skos:definition "News from the world of Medcalf Software Solutions: events, GraphRVA, offerings and changes to the newsletter itself." ;
-    pgaair:firstSeen "3" .
-pgaair:FieldNotes a pgaair:CoreSection ; rdfs:label "Field Notes" ;
-    skos:definition "What is happening on the ground: practitioner lessons, vendor moves, standards news and case studies." ;
-    pgaair:firstSeen "4" .
-pgaair:TheSandbox a pgaair:CoreSection ; rdfs:label "The Sandbox" ;
-    skos:definition "Less reading, more doing: repos, tools, demos, tutorials and templates to try hands-on." ;
-    pgaair:firstSeen "4" .
-pgaair:FoodForThought a pgaair:CoreSection ; rdfs:label "Food for Thought" ; skos:altLabel "Food For Thought" ;
-    skos:definition "Interesting and relevant, but not directly day-to-day practical: commentary, podcasts, explainers, curiosities." ;
-    pgaair:firstSeen "4" .
-pgaair:OnMyList a pgaair:CoreSection ; rdfs:label "On My List" ;
-    skos:definition "Bookmarks not yet read or watched but probably worth it. Introduced in the 9th edition." ;
-    pgaair:firstSeen "9" .
-pgaair:Intro a pgaair:FrameSection ; rdfs:label "Intro" ; skos:altLabel "Welcome back!", "Welcome back! It's been awhile." ;
-    skos:definition "Unheaded or \"Welcome back\" opening that sets the theme of the edition." ;
-    pgaair:firstSeen "5" .
-pgaair:ClosingCTA a pgaair:FrameSection ; rdfs:label "Closing Call to Action" ;
-    skos:definition "Standing sign-off inviting readers to book a consultation." ;
-    pgaair:firstSeen "3" .
-pgaair:RoundupRoundup a pgaair:OneOffSection ; rdfs:label "Roundup Roundup" ;
-    skos:definition "Year-end links to other people's roundups." ;
-    pgaair:firstSeen "2" .
-pgaair:PodcastPoints a pgaair:OneOffSection ; rdfs:label "Practical and Poignant Podcast Points" ;
-    skos:definition "Podcast episodes with a timestamped nugget." ;
-    pgaair:firstSeen "2" .
-pgaair:Recaps a pgaair:OneOffSection ; rdfs:label "Recaps" ; skos:altLabel "Part 1: Recaps" ;
-    skos:definition "Year-in-review recap content." ;
-    pgaair:firstSeen "3" .
-pgaair:OpinionEssay a pgaair:OneOffSection ; rdfs:label "Long-form Opinion" ; skos:altLabel "The Part Of The Newsletter Where I'm Legally Required To Disclose My Thoughts About Context Graphs" ;
-    skos:definition "A longer essay in the author's own voice, placed last so it can be skipped (first: Context Graphs, 3rd edition)." ;
-    pgaair:firstSeen "3" .
-pgaair:BonusRound a pgaair:OneOffSection ; rdfs:label "Bonus Round" ; skos:altLabel "Bonus Round: In honor of the 5th edition..." ;
-    skos:definition "Novelty closer tied to the edition number." ;
-    pgaair:firstSeen "5" .
+pgaair:Housekeeping a pgaair:Section ; rdfs:label "Housekeeping" ; skos:altLabel "Housekeeping!" ;
+    skos:definition "News from the world of Medcalf Software Solutions: events, GraphRVA, offerings and changes to the newsletter itself." .
+pgaair:FieldNotes a pgaair:Section ; rdfs:label "Field Notes" ;
+    skos:definition "What is happening on the ground: practitioner lessons, vendor moves, standards news and case studies." .
+pgaair:TheSandbox a pgaair:Section ; rdfs:label "The Sandbox" ;
+    skos:definition "Less reading, more doing: repos, tools, demos, tutorials and templates to try hands-on." .
+pgaair:FoodForThought a pgaair:Section ; rdfs:label "Food for Thought" ; skos:altLabel "Food For Thought" ;
+    skos:definition "Interesting and relevant, but not directly day-to-day practical: commentary, podcasts, explainers, curiosities." .
+pgaair:OnMyList a pgaair:Section ; rdfs:label "On My List" ;
+    skos:definition "Bookmarks not yet read or watched but probably worth it. Introduced in the 9th edition." .
 
 ### Topic scheme
 pgaair:Topics a skos:ConceptScheme ; rdfs:label "PGAAIR topics" .
@@ -139,177 +106,116 @@ pgaair:GroupGraph a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:topConcept
 pgaair:GroupAI a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:topConceptOf pgaair:Topics ; skos:prefLabel "AI & Agents" .
 pgaair:GroupCommunity a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:topConceptOf pgaair:Topics ; skos:prefLabel "Community & Industry" .
 
-### Topics covered in editions 1-10
+### Topics
 pgaair:KnowledgeGraphs a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Knowledge Graphs" ;
     skos:definition "Building, curating and using knowledge graphs, including enterprise KGs and real-world case studies." ;
-    skos:hiddenLabel "knowledge graphs", "enterprise knowledge graphs", "case studies", "applied knowledge graphs", "knowledge graph modeling", "graph curation", "use cases", "why graph", "graph basics", "data products", "mdm", "data governance", "data quality", "data fragmentation", "healthcare", "investigative analytics" ;
-    pgaair:itemCount 37 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "knowledge graphs", "enterprise knowledge graphs", "case studies", "applied knowledge graphs", "knowledge graph modeling", "graph curation", "use cases", "why graph", "graph basics", "data products", "mdm", "data governance", "data quality", "data fragmentation", "healthcare", "investigative analytics" .
 pgaair:Ontologies a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Ontologies & Knowledge Engineering" ;
     skos:definition "Ontology design, OWL, description logic, taxonomies and the craft of knowledge modeling." ;
-    skos:hiddenLabel "ontologies", "ontology design", "owl", "description logic", "knowledge engineering", "knowledge modeling", "knowledge representation", "holons", "tacit knowledge", "data modeling", "reification", "hypergraphs" ;
-    pgaair:itemCount 25 ; pgaair:firstSeen "1.2" .
+    skos:hiddenLabel "ontologies", "ontology design", "owl", "description logic", "knowledge engineering", "knowledge modeling", "knowledge representation", "holons", "tacit knowledge", "data modeling", "reification", "hypergraphs" .
 pgaair:RDFSemanticWeb a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "RDF & Semantic Web" ;
     skos:definition "RDF, SPARQL, SHACL, linked data and W3C-stack tooling." ;
-    skos:hiddenLabel "rdf", "sparql", "shacl", "linked data", "semantic web", "w3c", "yaml-ld" ;
-    pgaair:itemCount 19 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "rdf", "sparql", "shacl", "linked data", "semantic web", "w3c", "yaml-ld" .
 pgaair:PropertyGraphs a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Property Graphs & Neo4j" ;
     skos:definition "Labeled property graphs, Neo4j, Cypher, graph types and LPG-vs-RDF debates." ;
-    skos:hiddenLabel "lpg", "neo4j", "cypher", "schema enforcement", "lpg vs rdf", "memgraph", "text-to-cypher", "natural language to cypher" ;
-    pgaair:itemCount 23 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "lpg", "neo4j", "cypher", "schema enforcement", "lpg vs rdf", "memgraph", "text-to-cypher", "natural language to cypher" .
 pgaair:GraphDatabases a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Graph Databases & Graph-on-Relational" ;
     skos:definition "The database landscape: vendors, SQL/PGQ, Postgres, graph layers over relational and lakehouse stores." ;
-    skos:hiddenLabel "graph databases", "graph on relational", "sql/pgq", "postgres", "aws neptune", "sql", "query languages", "cloud", "google cloud", "dataframes", "graph tooling", "tooling" ;
-    pgaair:itemCount 16 ; pgaair:firstSeen "2" .
+    skos:hiddenLabel "graph databases", "graph on relational", "sql/pgq", "postgres", "aws neptune", "sql", "query languages", "cloud", "google cloud", "dataframes", "graph tooling", "tooling" .
 pgaair:GraphRAG a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "GraphRAG & Retrieval" ;
     skos:definition "Retrieval-augmented generation with graphs, vector search and hybrid retrieval." ;
-    skos:hiddenLabel "graphrag", "rag", "vector search", "semantic search" ;
-    pgaair:itemCount 15 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "graphrag", "rag", "vector search", "semantic search" .
 pgaair:EntityExtraction a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Extraction & Document Processing" ;
     skos:definition "Getting entities and relations out of documents: GLiNER-style small models, entity resolution, document parsing." ;
-    skos:hiddenLabel "entity extraction", "entity resolution", "document processing", "small models", "structured outputs" ;
-    pgaair:itemCount 8 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "entity extraction", "entity resolution", "document processing", "structured outputs" .
 pgaair:GraphAnalytics a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Graph Algorithms, Analytics & Viz" ;
     skos:definition "Graph algorithms, graph ML, analytics and visualization." ;
-    skos:hiddenLabel "graph algorithms", "graph analytics", "pagerank", "visualization", "deep learning", "neuro-symbolic ai", "probabilistic programming", "ml engineering" ;
-    pgaair:itemCount 11 ; pgaair:firstSeen "2" .
+    skos:hiddenLabel "graph algorithms", "graph analytics", "pagerank", "visualization", "deep learning", "neuro-symbolic ai", "probabilistic programming", "ml engineering" .
 pgaair:SportsGraphs a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Sports + Graphs" ;
     skos:definition "Sports data modeled as graphs. An automatic include." ;
-    skos:hiddenLabel "sports graphs" ;
-    pgaair:itemCount 5 ; pgaair:firstSeen "2" .
+    skos:hiddenLabel "sports graphs" .
 pgaair:AIAgents a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "AI Agents" ;
     skos:definition "Agent architectures, frameworks, reliability and safety." ;
-    skos:hiddenLabel "ai agents", "agentic frameworks", "agent safety", "framework fatigue", "human-in-the-loop", "reliable ai", "tool use", "full-stack ai" ;
-    pgaair:itemCount 15 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "ai agents", "agentic frameworks", "agent safety", "framework fatigue", "human-in-the-loop", "reliable ai", "tool use", "full-stack ai" .
 pgaair:MCPProtocols a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "MCP, CLIs & Agent Protocols" ;
     skos:definition "Model Context Protocol, CLIs-as-tools, skills, plugins and how agents connect to systems." ;
-    skos:hiddenLabel "mcp", "cli", "skills", "plugins", "protocols", "stateless" ;
-    pgaair:itemCount 11 ; pgaair:firstSeen "1.2" .
+    skos:hiddenLabel "mcp", "cli", "skills", "plugins", "protocols", "stateless" .
 pgaair:AgentMemory a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "Agent Memory" ;
     skos:definition "How agents remember across sessions: memory stores, graphs as memory." ;
-    skos:hiddenLabel "agent memory" ;
-    pgaair:itemCount 5 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "agent memory" .
 pgaair:ContextEngineering a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "Context Engineering" ;
     skos:definition "Managing what goes in the context window: token efficiency, context rot, prompting." ;
-    skos:hiddenLabel "context engineering", "token efficiency", "context rot", "prompting", "llm engineering" ;
-    pgaair:itemCount 10 ; pgaair:firstSeen "1.2" .
+    skos:hiddenLabel "context engineering", "token efficiency", "context rot", "prompting", "llm engineering" .
 pgaair:SemanticContextLayer a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "Semantic Layer / Context Layer / Context Graphs" ;
     skos:definition "The enterprise \"layer\" conversation: semantic layers, context layers, context graphs, OSI." ;
-    skos:hiddenLabel "semantic layer", "context layer", "context graphs", "databricks", "interoperability", "palantir" ;
-    pgaair:itemCount 11 ; pgaair:firstSeen "3" .
+    skos:hiddenLabel "semantic layer", "context layer", "context graphs", "databricks", "interoperability", "palantir" .
 pgaair:AgenticCoding a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "Agentic Coding & Claude Code" ;
     skos:definition "Building software with coding agents: Claude Code, code review, vibe coding, engineering practice." ;
-    skos:hiddenLabel "claude code", "agentic coding", "ai coding", "vibe coding", "ai-assisted engineering", "code review", "software engineering", "code generation", "legacy code", "certification", "javascript", "rust", "fastapi", "react", "templates", "github" ;
-    pgaair:itemCount 16 ; pgaair:firstSeen "1.2" .
+    skos:hiddenLabel "claude code", "agentic coding", "ai coding", "vibe coding", "ai-assisted engineering", "code review", "software engineering", "code generation", "legacy code", "certification", "javascript", "rust", "fastapi", "react", "templates", "github" .
 pgaair:LLMs a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "LLMs & Model Internals" ;
-    skos:definition "Model behaviour, internals, interpretability, local and small models, benchmarks and evals." ;
-    skos:hiddenLabel "llms", "llm internals", "interpretability", "local models", "llm benchmarks", "evals", "transformers", "world models", "llm training", "hallucination", "research papers" ;
-    pgaair:itemCount 15 ; pgaair:firstSeen "1" .
+    skos:definition "Model behaviour, internals, interpretability, benchmarks and evals." ;
+    skos:hiddenLabel "llms", "llm internals", "interpretability", "llm benchmarks", "evals", "transformers", "world models", "llm training", "hallucination", "research papers" .
 pgaair:AIEthicsSociety a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "AI Ethics, Policy & Hype" ;
     skos:definition "Bias, regulation, watermarking, sustainability, the bubble and the hype cycle." ;
-    skos:hiddenLabel "ai ethics", "ai bias", "sycophancy", "ai regulation", "watermarking", "sustainability", "ai bubble", "hype cycle", "tech ethics", "data sovereignty", "anthropomorphism", "journalism", "security", "ai adoption", "human-written content" ;
-    pgaair:itemCount 14 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "ai ethics", "ai bias", "sycophancy", "ai regulation", "watermarking", "sustainability", "ai bubble", "hype cycle", "tech ethics", "data sovereignty", "anthropomorphism", "journalism", "ai adoption", "human-written content" .
 pgaair:IndustryNews a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupCommunity ;
     skos:prefLabel "Industry News & Vendor Moves" ;
     skos:definition "Acquisitions, launches and vendor strategy across graph and AI." ;
-    skos:hiddenLabel "industry news", "acquisitions", "anthropic", "openai", "open source ai", "predictions", "analyst predictions", "year in review" ;
-    pgaair:itemCount 15 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "industry news", "acquisitions", "anthropic", "openai", "open source ai", "predictions", "analyst predictions", "year in review" .
 pgaair:StandardsOpenSource a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupCommunity ;
     skos:prefLabel "Standards & Open Source" ;
     skos:definition "Open standards and open-source releases worth knowing about." ;
-    skos:hiddenLabel "standards", "open source", "http", "web", "data formats" ;
-    pgaair:itemCount 16 ; pgaair:firstSeen "5" .
+    skos:hiddenLabel "standards", "open source", "http", "web", "data formats" .
 pgaair:DataEngineering a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupGraph ;
     skos:prefLabel "Data Engineering & Pipelines" ;
     skos:definition "Pipelines, change data capture and the plumbing under graph and AI systems." ;
-    skos:hiddenLabel "data engineering", "data pipelines", "change data capture" ;
-    pgaair:itemCount 4 ; pgaair:firstSeen "4" .
+    skos:hiddenLabel "data engineering", "data pipelines", "change data capture" .
 pgaair:CommunityEvents a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupCommunity ;
     skos:prefLabel "Community, Meetups & Conferences" ;
     skos:definition "GraphRVA, Richmond, conferences, hackathons and the graph community." ;
-    skos:hiddenLabel "meetups", "graphrva", "richmond", "conferences", "community", "graph community", "hackathons", "civic tech", "talks" ;
-    pgaair:itemCount 23 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "meetups", "graphrva", "richmond", "conferences", "community", "graph community", "hackathons", "civic tech", "talks" .
 pgaair:MSSNews a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupCommunity ;
     skos:prefLabel "Medcalf Software Solutions News" ;
     skos:definition "Business updates, offerings and self-promotion." ;
-    skos:hiddenLabel "self-promotion", "consulting", "medcalf software solutions", "housekeeping", "milestones", "newsletters", "newsletter format", "information overload" ;
-    pgaair:itemCount 26 ; pgaair:firstSeen "1.2" .
+    skos:hiddenLabel "self-promotion", "consulting", "medcalf software solutions", "housekeeping", "milestones", "newsletters", "newsletter format", "information overload" .
 pgaair:LearningResources a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupCommunity ;
     skos:prefLabel "Learning Resources" ;
     skos:definition "Books, podcasts, tutorials, job boards and explainers." ;
-    skos:hiddenLabel "books", "podcasts", "tutorials", "resources", "job boards", "practical advice", "production lessons", "developer ergonomics", "ux" ;
-    pgaair:itemCount 24 ; pgaair:firstSeen "1" .
+    skos:hiddenLabel "books", "podcasts", "tutorials", "resources", "job boards", "practical advice", "production lessons", "developer ergonomics", "ux" .
 pgaair:HumorCulture a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupCommunity ;
     skos:prefLabel "Humor & Culture" ;
     skos:definition "Memes, music, games and other good-natured nonsense." ;
-    skos:hiddenLabel "humor", "music", "games", "fun", "opinion", "ai" ;
-    pgaair:itemCount 4 ; pgaair:firstSeen "3" .
+    skos:hiddenLabel "humor", "music", "games", "fun", "opinion", "ai" .
 
 ### Topics added from activity since the 9th edition
 pgaair:DecisionModels a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "Decision & Constrained Models" ;
     skos:definition "Small task-specific models that return a decision, label or probability instead of prose: Jev, the OpenAI Decisions API, GLiDE, Strands Decider, constrained decoding." ;
-    skos:changeNote "Added 2026-12-17: emerged after the 9th edition." ;
-    pgaair:itemCount 0 .
+    skos:changeNote "Added 2026-12-17: emerged after the 9th edition." .
 pgaair:SmallLocalModels a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "Small & Local Models" ;
     skos:definition "Models that run on a laptop or a CPU: quantized and 1-bit models, tiny OCR and embedding models, fine-tuned small classifiers." ;
-    skos:changeNote "Added 2026-12-17: emerged after the 9th edition." ;
-    pgaair:itemCount 0 .
+    skos:hiddenLabel "small models", "local models" ;
+    skos:changeNote "Added 2026-12-17: emerged after the 9th edition." .
 pgaair:AgentSecurityIdentity a pgaair:Topic ; skos:inScheme pgaair:Topics ; skos:broader pgaair:GroupAI ;
     skos:prefLabel "Agent Identity, Security & Safety" ;
     skos:definition "How agents get credentials and stay contained: WAG, sandbox escapes, leaked data, agent-to-agent failure modes, lab stress tests." ;
-    skos:changeNote "Added 2026-12-17: emerged after the 9th edition." ;
-    pgaair:itemCount 0 .
-
-
-### Editions
-pgaair:Edition1 a pgaair:Edition ; pgaair:editionNumber "1" ; dct:title "The MSS Graph and AI Roundup - First Edition" ;
-    dct:created "2025-11-10"^^xsd:date ; dct:issued "2025-11-17"^^xsd:date ;
-    rdfs:comment "Flat list of items; no named sections." .
-pgaair:Edition1_2 a pgaair:Edition ; pgaair:editionNumber "1.2" ; dct:title "The Practical Graph and AI Roundup: First Edition (Part 2)" ;
-    dct:created "2025-12-03"^^xsd:date ; dct:issued "2025-12-09"^^xsd:date ;
-    rdfs:comment "Flat list of items; no named sections." .
-pgaair:Edition2 a pgaair:Edition ; pgaair:editionNumber "2" ; dct:title "Practical Graph and AI Roundup 2nd Edition: Tidings and Tidbits" ;
-    dct:created "2025-12-16"^^xsd:date ; dct:issued "2025-12-29"^^xsd:date ;
-    pgaair:hasSection pgaair:RoundupRoundup, pgaair:PodcastPoints .
-pgaair:Edition3 a pgaair:Edition ; pgaair:editionNumber "3" ; dct:title "Practical Graph and AI Roundup 3rd Edition: You Can't Make Me Talk About Context Graphs!" ;
-    dct:created "2026-01-06"^^xsd:date ; dct:issued "2026-01-14"^^xsd:date ;
-    pgaair:hasSection pgaair:Housekeeping, pgaair:Recaps, pgaair:OpinionEssay, pgaair:ClosingCTA .
-pgaair:Edition4 a pgaair:Edition ; pgaair:editionNumber "4" ; dct:title "Practical Graph and AI Roundup 4th Edition: Getting Organized" ;
-    dct:created "2026-01-18"^^xsd:date ; dct:issued "2026-01-28"^^xsd:date ;
-    pgaair:hasSection pgaair:Housekeeping, pgaair:FieldNotes, pgaair:TheSandbox, pgaair:FoodForThought, pgaair:ClosingCTA .
-pgaair:Edition5 a pgaair:Edition ; pgaair:editionNumber "5" ; dct:title "Practical Graph and AI Insights 5th Edition: Sam Darnold is NOT in the Epstein Files" ;
-    dct:created "2026-01-30"^^xsd:date ; dct:issued "2026-02-11"^^xsd:date ;
-    pgaair:hasSection pgaair:Intro, pgaair:FieldNotes, pgaair:TheSandbox, pgaair:FoodForThought, pgaair:BonusRound, pgaair:ClosingCTA .
-pgaair:Edition6 a pgaair:Edition ; pgaair:editionNumber "6" ; dct:title "Practical Graph and AI Roundup 6th Edition: Zen Mode" ;
-    dct:created "2026-02-24"^^xsd:date ; dct:issued "2026-03-19"^^xsd:date ;
-    pgaair:hasSection pgaair:Intro, pgaair:Housekeeping, pgaair:FieldNotes, pgaair:TheSandbox, pgaair:FoodForThought, pgaair:ClosingCTA .
-pgaair:Edition7 a pgaair:Edition ; pgaair:editionNumber "7" ; dct:title "Practical Graph and AI Roundup 7th Edition: 50 First Sessions" ;
-    dct:created "2026-04-15"^^xsd:date ; dct:issued "2026-04-23"^^xsd:date ;
-    pgaair:hasSection pgaair:Intro, pgaair:Housekeeping, pgaair:FieldNotes, pgaair:TheSandbox, pgaair:FoodForThought, pgaair:ClosingCTA .
-pgaair:Edition8 a pgaair:Edition ; pgaair:editionNumber "8" ; dct:title "Practical Graph and AI Roundup 8th Edition: Just Another Layer" ;
-    dct:created "2026-06-01"^^xsd:date ; dct:issued "2026-06-02"^^xsd:date ;
-    pgaair:hasSection pgaair:Housekeeping, pgaair:FieldNotes, pgaair:TheSandbox, pgaair:FoodForThought, pgaair:ClosingCTA .
-pgaair:Edition9 a pgaair:Edition ; pgaair:editionNumber "9" ; dct:title "Practical Graph and AI Roundup 9th Edition: Gauntlets of Disorientation" ;
-    dct:created "2026-06-24"^^xsd:date ; dct:issued "2026-07-16"^^xsd:date ;
-    pgaair:hasSection pgaair:Intro, pgaair:Housekeeping, pgaair:FieldNotes, pgaair:TheSandbox, pgaair:FoodForThought, pgaair:OnMyList, pgaair:ClosingCTA .
-pgaair:Edition10 a pgaair:Edition ; pgaair:editionNumber "10" ; dct:title "Practical Graph and AI Roundup: 10th Edition (UNPUBLISHED DRAFT)" ;
-    dct:created "2026-08-20"^^xsd:date ; rdfs:comment "Unpublished draft." ;
-    pgaair:hasSection pgaair:Intro, pgaair:Housekeeping, pgaair:FieldNotes, pgaair:TheSandbox, pgaair:FoodForThought .
+    skos:hiddenLabel "agent security", "agent identity", "security" ;
+    skos:changeNote "Added 2026-12-17: emerged after the 9th edition." .
