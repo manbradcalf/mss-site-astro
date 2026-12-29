@@ -26,6 +26,7 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
+const isProd = import.meta.env.PROD;
 ---
 
 <!doctype html>
@@ -67,58 +68,113 @@ const imageURL = new URL(image, Astro.site);
     />
     <link rel="icon" type="image/svg+xml" href="/images/M Logo.svg" />
 
-    <!-- Google Analytics 4 (only in PROD) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGEWECS3VV"
-    ></script>
-    <script>
-      const isProd = import.meta.env.PROD;
-      if (isProd) {
-        // @ts-ignore
-        window.dataLayer = window.dataLayer || [];
-        // @ts-ignore
-        function gtag() {
-          // @ts-ignore
-          window.dataLayer.push(arguments);
-        }
-        // @ts-ignore
-        gtag("js", new Date());
-        // @ts-ignore
-        gtag("config", "G-XGEWECS3VV");
-      } else {
-        console.log("development mode - Google Analytics not loaded");
-      }
-    </script>
+    <!-- Analytics (GA4 + Microsoft Clarity): prod-only, internal opt-out & bot filtering -->
+    <script is:inline define:vars={{ isProd }}>
+      (function () {
+        var GA_ID = "G-XGEWECS3VV";
+        var OPT_OUT_KEY = "mss_analytics_opt_out";
+        var PROD_HOSTS = [
+          "medcalfsoftwaresolutions.com",
+          "www.medcalfsoftwaresolutions.com",
+        ];
 
-    <!-- Google Ads conversion helper -->
-    <script>
-      function gtagSendEvent(url) {
-        var callback = function () {
-          if (typeof url === 'string') {
-            window.location = url;
+        // Support ?analytics=off / ?analytics=on to persist device-level internal opt-out
+        var isOptedOut = false;
+        try {
+          var url = new URL(window.location.href);
+          var toggle = url.searchParams.get("analytics");
+          if (toggle === "off") {
+            window.localStorage.setItem(OPT_OUT_KEY, "1");
+            url.searchParams.delete("analytics");
+            window.history.replaceState({}, "", url.toString());
+          } else if (toggle === "on") {
+            window.localStorage.removeItem(OPT_OUT_KEY);
+            url.searchParams.delete("analytics");
+            window.history.replaceState({}, "", url.toString());
           }
-        };
-        gtag('event', 'ads_conversion_Contact_1', {
-          'event_callback': callback,
-          'event_timeout': 2000,
-        });
-        return false;
-      }
-    </script>
+          isOptedOut = window.localStorage.getItem(OPT_OUT_KEY) === "1";
+        } catch (_) {
+          // Ignore storage/URL errors in restricted browser contexts
+        }
 
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
+        function isLikelyBot() {
+          var ua = navigator.userAgent || "";
+          if (navigator.webdriver) return true;
+          if (
+            /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Lighthouse|PageSpeed|Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Sogou|Exabot|facebot|ia_archiver|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|Bytespider|GPTBot|ClaudeBot|CCBot|Applebot|Amazonbot|crawler|spider|scraper/i.test(
+              ua
+            )
+          ) {
+            return true;
+          }
+          if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+          var res = window.screen.width + "x" + window.screen.height;
+          if (
+            res === "1280x1200" ||
+            res === "800x600" ||
+            res === "1366x1366" ||
+            res === "1280x1280" ||
+            res === "1280x1600"
+          ) {
+            return true;
+          }
+          return false;
+        }
+
+        // Always expose gtagSendEvent globally so contact forms work whether or not GA4 is loaded
+        window.gtagSendEvent = function (targetUrl) {
+          var callback = function () {
+            if (typeof targetUrl === "string") {
+              window.location = targetUrl;
+            }
           };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "sagw5cftqi");
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "ads_conversion_Contact_1", {
+              event_callback: callback,
+              event_timeout: 2000,
+            });
+          } else {
+            callback();
+          }
+          return false;
+        };
+
+        var isProdHost =
+          isProd && PROD_HOSTS.indexOf(window.location.hostname) !== -1;
+
+        if (!isProdHost || isOptedOut || isLikelyBot()) {
+          window["ga-disable-" + GA_ID] = true;
+          return;
+        }
+
+        // Load Google Analytics 4
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag("js", new Date());
+        window.gtag("config", GA_ID);
+
+        var gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src =
+          "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+        document.head.appendChild(gaScript);
+
+        // Load Microsoft Clarity
+        (function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "sagw5cftqi");
+      })();
     </script>
   </head>
   <body>
